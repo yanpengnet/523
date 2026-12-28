@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#150818" />
+    <meta name="theme-color" content="#020e1d" />
     <meta name="description" content="523实验助手" />
     <meta property="og:title" content="523 · 研究起始页" />
     <meta property="og:description" content="天气、搜索、科研工具与自定义快捷方式，从首页开始。" />
@@ -15,8 +15,184 @@
     <title>523 · 研究起始页</title>
     <script type="module" crossorigin src="/523/assets/index-BujOEy1Z.js"></script>
     <link rel="stylesheet" crossorigin href="/523/assets/index-YYXZAf76.css">
+    <style>
+html{background:#020e1d;color-scheme:dark}
+:root{--ink:#f5faff;--muted:#c6d6e5;--accent:#8bd5ca}
+body{font-family:"Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 0 5%,#043137,transparent 37%),radial-gradient(ellipse at 105% 30%,#062954,transparent 36%),linear-gradient(#020c19,#001122 85%,#010c19)}
+.bg-aurora .backdrop,.bg-aurora .vignette{display:none}
+body:has(.bg-classic,.bg-custom) #sky{display:none}
+@media (prefers-reduced-motion:no-preference){
+  #sky{animation:drift 34s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:scale(1.02)}to{transform:translateY(2%) scale(1.09);opacity:.87}}
+}
+.topbar{width:min(1560px,90%);height:clamp(68px,10vh,108px)}
+.brand-mark{background:var(--accent);color:#001826;border:none;border-radius:8px;font:800 16px/1 system-ui;letter-spacing:-.04em;width:42px;height:30px}
+.brand{gap:10px}.brand-copy b{font-size:16px;font-weight:550}
+.brand-copy small,.location-button,.eyebrow,.clock-dot,.section-heading>div,.weather-arrow,.shortcut-arrow{display:none}
+.icon-button,.focus-toggle{background:transparent;border:0;box-shadow:none;display:grid;place-items:center;width:42px;padding:0}
+.icon-button span{font-size:0}.icon-button span:before{content:"⚙";font:24px/1 "Segoe UI Symbol",sans-serif}
+.hero{width:min(940px,84%);margin:clamp(20px,5vh,72px) auto 0;flex-flow:row wrap;justify-content:center}
+.time-row{width:100%;justify-content:center;margin:0 0 12px}
+.clock{font:200 clamp(78px,min(11vw,15vh),148px)/1 "Segoe UI Light","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums;text-shadow:none}
+.date-line,.weather-card{font-size:clamp(14px,1.25vw,19px);letter-spacing:.035em;color:#e0ebf4}
+.date-line{margin:0;line-height:1.2;padding-right:20px;border-right:1px solid #a4dac690}
+.weather-card{display:flex;width:auto;min-height:42px;background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0 0 0 18px;gap:10px}
+.weather-card:hover{color:var(--accent)}
+.weather-card .weather-icon{background:none;width:auto;height:auto}
+.weather-detail{order:1}.weather-main{order:2;flex-direction:row;border:0;align-items:center;gap:9px}
+.weather-main strong,.weather-main span,.weather-detail b{font:inherit;color:inherit}
+.weather-detail b{max-width:9em}.weather-detail small{display:none}
+.weather-card:hover .weather-detail small,.weather-card:focus-visible .weather-detail small{display:block;position:absolute;top:100%;left:0;right:0;text-align:center;font-size:12px}
+.weather-card{position:relative}
+.night-sun{font-size:0}.night-sun:after{content:"☾";font-size:24px}
+.search-shell{margin-top:clamp(26px,5vh,58px);height:clamp(56px,7vh,70px);background:#091c2bd9;border-radius:13px;border-color:#78dbc498;box-shadow:0 12px 40px #0002;padding:8px 14px;z-index:4}
+.search-shell:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #86ffdc15,0 0 32px #12899522}
+.search-shell input{font-size:17px}.search-shell input::placeholder{color:#afc1d0}
+.engine-trigger{background:none;font-size:16px;padding:0 16px 0 6px;border-right:1px solid #bdd5e34d;border-radius:0}
+.engine-menu{background:#0c2033;max-height:min(42vh,320px);overflow:auto;bottom:auto;top:calc(100% + 14px)}
+.search-submit{background:var(--accent);color:#021a20;box-shadow:none;border-radius:9px;height:100%;width:56px}
+.search-submit span{display:block;transform:rotate(45deg)}
+.launchpad,footer{width:min(1100px,88%)}
+.launchpad{position:relative;margin-top:clamp(36px,6.5vh,76px);padding-bottom:58px}
+.section-heading{position:absolute;top:0;right:0;margin:0}
+.add-button{width:44px;height:46px;padding:0;font-size:0;color:white}.add-button span{font-size:22px;color:inherit;margin:0}
+.group-tabs{background:none;backdrop-filter:none;border:0;border-bottom:1px solid #a8ced34f;border-radius:0;margin:0 48px clamp(18px,3.2vh,36px) 0;padding:0;justify-content:space-between}
+.group-tabs button{flex:0 0 auto;border-radius:0;padding:0 18px;height:46px;font-size:16px;color:#d4e1ed}
+.group-tabs button.active{color:var(--accent);background:none;box-shadow:inset 0 -3px var(--accent)}
+.group-tabs button:hover,.add-button:hover{color:var(--accent)}
+.shortcut-grid{gap:16px;min-height:0}
+.shortcut-card{background:#10233594;backdrop-filter:none;border:1px solid #accdee22;box-shadow:inset 0 1px #ffffff04;border-radius:12px;min-height:clamp(66px,8.3vh,86px);grid-template-columns:34px minmax(0,1fr);gap:clamp(10px,1.4vw,22px);padding:12px clamp(12px,1.65vw,28px);transition:transform .18s,background .18s,border-color .18s}
+.shortcut-card:hover{background:#153346bf;border-color:#97f8da66;transform:translateY(-2px)}
+.shortcut-label{font-size:15px;font-weight:500}
+.shortcut-mark{width:34px;height:34px;border:0;background:#29455d70;border-radius:9px;font-size:12px}
+.shortcut-wrap{animation-duration:.25s;animation-delay:0s}
+.settings-sheet{background:#081827fa}.preview.aurora .preview-art{background:linear-gradient(145deg,#04333b,#16b89d 14%,#04192b 25%,#020e1d 62%,#0756ac 83%,#031228)}
+.dashboard:not(.bg-aurora) .shortcut-card,.dashboard:not(.bg-aurora) .group-tabs{background:#061525ad}
+.dashboard:not(.bg-aurora) .hero{text-shadow:0 1px 5px #001529}
+.is-compact .hero{margin-top:10px}.is-compact .clock{font-size:78px}.is-compact .launchpad{margin-top:24px}.is-compact .shortcut-card{min-height:58px}
+.focus-mode .launchpad,.focus-mode footer{display:none}.focus-mode .hero{margin-top:15vh}.focus-mode .focus-toggle{color:var(--accent)}
+@media(max-width:1000px){.group-tabs button{padding:0 12px;font-size:14px}.shortcut-grid{gap:10px}.shortcut-card{padding:12px;gap:10px}.shortcut-label{font-size:14px}}
+@media(max-width:700px){
+  .hero,.launchpad,footer,.topbar{width:calc(100% - 32px)}
+  .brand-copy{display:flex}.brand-copy b{font-size:14px}.top-actions{gap:2px}
+  .hero{margin-top:5vh}.clock{font-size:clamp(74px,21vw,96px)}
+  .date-line,.weather-card{font-size:13px;letter-spacing:0}.date-line{padding-right:10px}
+  .weather-card{gap:6px;padding-left:10px}.weather-main{gap:5px}.weather-detail b{max-width:5em}
+  .weather-card:hover .weather-detail small{left:-50px}
+  .search-shell{height:56px;padding:6px 8px;margin-top:30px}.search-shell input{font-size:16px;padding:0 9px}.search-shell input::placeholder{font-size:13px}
+  .engine-trigger{padding:0 9px 0 2px}.search-submit{width:43px}
+  .launchpad{margin-top:36px}.group-tabs{margin-right:40px;gap:3px;scroll-snap-type:x proximity}
+  .group-tabs button{padding:0 10px;scroll-snap-align:start}
+  .shortcut-grid{gap:9px}.shortcut-card{grid-template-columns:26px minmax(0,1fr);padding:10px 9px;gap:8px;min-height:67px}
+  .shortcut-mark{width:26px;height:26px;font-size:10px}.shortcut-label{font-size:13px;white-space:normal;overflow-wrap:anywhere}
+  .remove-shortcut{opacity:1;top:-5px;right:-4px;background:#142e44}
+}
+.shortcut-card[href*="//mail.zju.edu.cn/"] .shortcut-mark{font-size:0;border:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%2228%22%20height%3D%2222%22%20rx%3D%225%22%20fill%3D%22%23247bea%22%2F%3E%3Cpath%20d%3D%22m5%2010%2011%208%2011-8%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.shortcut-card[href*="//buy.zju.edu.cn/"] .shortcut-mark{font-size:0;border:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20d%3D%22M4%2010h24l2%2018H2z%22%20fill%3D%22%23309eff%22%2F%3E%3Cpath%20d%3D%22M10%2013V9a6%206%200%200%201%2012%200v4%22%20stroke%3D%22%23b9f3ff%22%20stroke-width%3D%222.5%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.shortcut-card[href*="//atc.zju.edu.cn/"] .shortcut-mark{font-size:0;border:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke-linecap%3D%22round%22%20stroke%3D%22%23b1dcf8%22%20stroke-width%3D%223%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M6%2028h21M9%2023h8m1%205a9%209%200%200%200%202-18M10%2018l9-15%22%2F%3E%3Cpath%20d%3D%22M13%2014l4-7%22%20stroke%3D%22%2355acf7%22%20stroke-width%3D%227%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.shortcut-card[href*="//mail.google.com/"] .shortcut-mark{font-size:0;border:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%234285f4%22%20d%3D%22M2%207h5v20H2z%22%2F%3E%3Cpath%20fill%3D%22%2334a853%22%20d%3D%22M25%207h5v20h-5z%22%2F%3E%3Cpath%20fill%3D%22%23ea4335%22%20d%3D%22M2%207q1-4%205-1l9%207%209-7q4-3%205%201v6L16%2023%202%2013z%22%2F%3E%3Cpath%20fill%3D%22%23fbbc04%22%20d%3D%22M25%206q4-3%205%201v6l-5%204z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.shortcut-card[href*="//email.163.com/"] .shortcut-mark{font-size:0;border:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%2228%22%20height%3D%2222%22%20rx%3D%225%22%20fill%3D%22%23fa5653%22%2F%3E%3Cpath%20d%3D%22m5%2010%2011%208%2011-8%22%20stroke%3D%22white%22%20stroke-width%3D%222%22%20fill%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.shortcut-card[href*="//priv.au/"] .shortcut-mark{font-size:0;border:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%2355cfff%22%20stroke-width%3D%223%22%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%2210%22%2F%3E%3Cpath%20d%3D%22M20%2020l9%209%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.shortcut-card[href*="//github.com/"] .shortcut-mark{font-size:0;border:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M16%201a15%2015%200%200%200-5%2029v-4q-4%201-6-4%203%203%206%201l1-2C5%2020%204%2013%207%2010L7%205l5%202q4-1%208%200l5-2v5c4%205%200%2011-5%2011l1%202v7A15%2015%200%200%200%2016%201%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.shortcut-card[href*="//blast.ncbi.nlm.nih.gov/"] .shortcut-mark{font-size:0;border:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cg%20stroke%3D%22%2352cbfd%22%20stroke-width%3D%222.3%22%20fill%3D%22none%22%3E%3Cpath%20d%3D%22M7%202C7%2017%2025%2015%2025%2030M25%202C25%2017%207%2015%207%2030M8%206h16M11%2011h10M11%2021h10M8%2026h16%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.search-shell[action^="https://cn.bing.com/"] .engine-trigger .engine-mark{font-size:0;border:none;background:transparent url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Cpath%20fill%3D%22%2349c1ff%22%20d%3D%22M5%201l7%204v18l14-7%202%206-16%209-7-4z%22%2F%3E%3Cpath%20fill%3D%22%231576da%22%20d%3D%22M14%2011l12%205%202%206-9-4zM5%2027l7-4%2014-7%202%206-16%209z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+
+    </style>
   </head>
   <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
     <div id="root"></div>
+    <script>
+// Upgrade only the old default wallpaper once. Preserve custom images and shortcuts.
+try {
+  const key = '523-preferences';
+  const prefs = JSON.parse(localStorage.getItem(key) || '{}');
+  if (!localStorage.getItem('523-aurora-v1')) {
+    if (!prefs.backgroundMode || prefs.backgroundMode === 'classic') {
+      prefs.backgroundMode = 'aurora';
+      prefs.accent ||= '#8bd5ca';
+      localStorage.setItem(key, JSON.stringify(prefs));
+    }
+    localStorage.setItem('523-aurora-v1','1');
+  }
+} catch { /* Storage can be disabled. */ }
+
+// Draw once. Only the compositor moves the curtains.
+function paintSky() {
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const W = canvas.width = Math.min(2200, Math.round(innerWidth * devicePixelRatio));
+  const H = canvas.height = Math.min(1500, Math.round(innerHeight * devicePixelRatio));
+  let seed = 523;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  ctx.globalCompositeOperation = 'lighter';
+  for (let i=0; i<W*H/7200; i++) {
+    const x=random()*W, y=random()*H;
+    if (y>H*.52 || (x>W*.24 && x<W*.76 && y>H*.11)) continue;
+    ctx.fillStyle='rgba(186,226,255,'+(.15+random()*.7)+')';
+    ctx.beginPath(); ctx.arc(x,y,.3+random()*1.05,0,Math.PI*2); ctx.fill();
+  }
+  function curtain(right, base, strength, extent) {
+    const color=right?'22,125,255':'0,225,174';
+    ctx.save();
+    if(right){ctx.translate(W,0);ctx.scale(-1,1)}
+    for(let x=0;x<W*extent;x++){
+      const t=x/(W*extent);
+      const wave=Math.sin(9*t+base*10)*.022+Math.sin(19*t)*.006;
+      const y=H*(base-t*.39+wave+.002*Math.sin(t*54));
+      const a=strength*Math.pow(1-t,1.35)*(.66+.13*Math.cos(t*49)+.08*Math.sin(t*117)+random()*.22);
+      const length=H*(.18+.06*Math.sin(t*16)+.04*random());
+      const gradient=ctx.createLinearGradient(0,y-length,0,y+length*.33);
+      for(const [p,k] of [[0,0],[.4,.12],[.64,.55],[.75,1],[.8,.5],[1,0]]){
+        gradient.addColorStop(p,'rgba('+color+','+a*k+')');
+      }
+      ctx.fillStyle=gradient;
+      ctx.fillRect(x,y-length,1,length*1.34);
+    }
+    ctx.restore();
+  }
+  curtain(false,.32,.86,.41); curtain(false,.38,.28,.34);
+  curtain(true,.43,.88,.38); curtain(true,.57,.34,.32);
+}
+paintSky();
+let resizeTimer;
+window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(paintSky,220);
+});
+
+// Keep the existing React search, weather, links and settings controls.
+const ready = new MutationObserver(()=>{
+  const actions = document.querySelector('.top-actions');
+  if (!actions) return;
+  ready.disconnect();
+  const focus = document.createElement('button');
+  focus.type='button';
+  focus.className='glass-button focus-toggle';
+  focus.title='专注模式';
+  focus.setAttribute('aria-label',focus.title);
+  focus.setAttribute('aria-pressed','false');
+  focus.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M2 7V2H7M13 2H18V7M18 13V18H13M7 18H2V13"/></svg>';
+  focus.onclick=()=>focus.setAttribute('aria-pressed',String(document.body.classList.toggle('focus-mode')));
+  actions.prepend(focus);
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && document.body.classList.contains('focus-mode') && !document.querySelector('.sheet-layer,.engine-menu')) focus.click();
+  });
+  document.querySelector('.add-button').title='添加快捷方式';
+  const icon=document.querySelector('.weather-card .weather-icon');
+  function skyIcon(){
+    const h=new Date().getHours();
+    icon.classList.toggle('night-sun',icon.textContent==='☀' && (h<6 || h>=18));
+  }
+  if(icon){
+    skyIcon();
+    new MutationObserver(skyIcon).observe(icon,{childList:true,characterData:true,subtree:true});
+    setInterval(skyIcon,60000);
+  }
+});
+ready.observe(document.getElementById('root'),{childList:true});
+    </script>
   </body>
 </html>
